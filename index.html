@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -293,8 +293,9 @@
       }
 
       body {
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-          "Segoe UI", system-ui, sans-serif;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+          system-ui, sans-serif;
         background: var(--black);
         color: var(--white);
         overflow: hidden;
@@ -333,7 +334,8 @@
         position: absolute;
         border-radius: 50%;
         filter: blur(100px);
-        animation: aurora 25s ease-in-out infinite,
+        animation:
+          aurora 25s ease-in-out infinite,
           glowPulse 8s ease-in-out infinite;
       }
 
@@ -360,7 +362,9 @@
         );
         top: 35%;
         right: 5%;
-        animation-delay: -8s, -3s;
+        animation-delay:
+          -8s,
+          -3s;
       }
 
       .aurora-blob:nth-child(3) {
@@ -373,7 +377,9 @@
         );
         bottom: 10%;
         left: 25%;
-        animation-delay: -16s, -5s;
+        animation-delay:
+          -16s,
+          -5s;
       }
 
       /* ==================== APP ==================== */
@@ -465,7 +471,8 @@
           var(--mint-glow) 0%,
           transparent 70%
         );
-        animation: breathe 4s ease-in-out infinite,
+        animation:
+          breathe 4s ease-in-out infinite,
           glowPulse 6s ease-in-out infinite;
         opacity: 0.6;
         transition: background 0.5s ease;
@@ -511,7 +518,8 @@
         position: absolute;
         inset: 0;
         border-radius: 50%;
-        background: radial-gradient(
+        background:
+          radial-gradient(
             circle at 35% 25%,
             rgba(255, 255, 255, 0.12) 0%,
             transparent 50%
@@ -522,7 +530,8 @@
             transparent 50%
           ),
           linear-gradient(145deg, var(--graphite) 0%, var(--void) 100%);
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04),
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.04),
           inset 0 2px 20px rgba(255, 255, 255, 0.03),
           0 30px 60px -30px rgba(0, 0, 0, 0.9);
         display: flex;
@@ -1420,7 +1429,8 @@
         overflow-y: auto;
         transform: scale(0.85) translateY(40px);
         transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 0 80px rgba(0, 255, 204, 0.15),
+        box-shadow:
+          0 0 80px rgba(0, 255, 204, 0.15),
           inset 0 2px 30px rgba(255, 255, 255, 0.02);
         -webkit-overflow-scrolling: touch;
       }
@@ -1476,11 +1486,7 @@
         font-weight: 300;
         letter-spacing: -1px;
         margin-bottom: 8px;
-        background: linear-gradient(
-          135deg,
-          var(--white) 0%,
-          var(--mint) 100%
-        );
+        background: linear-gradient(135deg, var(--white) 0%, var(--mint) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -1512,11 +1518,7 @@
         content: "";
         width: 24px;
         height: 1px;
-        background: linear-gradient(
-          90deg,
-          transparent 0%,
-          var(--mint) 100%
-        );
+        background: linear-gradient(90deg, transparent 0%, var(--mint) 100%);
       }
 
       .philosophy-text {
@@ -1862,8 +1864,8 @@
           <p class="philosophy-text">
             Pensez à vos <strong>Health Bucks</strong> comme à une énergie
             symbolique—chaque choix conscient <em>dépose</em> dans votre
-            bien-être, chaque choix moins idéal est simplement <em>noté</em>,
-            et le mouvement vous aide à <em>rembourser</em> et à restaurer
+            bien-être, chaque choix moins idéal est simplement <em>noté</em>, et
+            le mouvement vous aide à <em>rembourser</em> et à restaurer
             l'équilibre.
           </p>
           <p class="philosophy-text">
@@ -2039,8 +2041,8 @@
             ev.delta > 0 ? "+" + ev.delta : ev.delta === 0 ? "±0" : ev.delta;
           html += `
                     <div class="t-item ${ev.type}" style="animation-delay:${
-            i * 0.04
-          }s" data-id="${ev.id}">
+                      i * 0.04
+                    }s" data-id="${ev.id}">
                         <div class="t-dot">${a.icon}</div>
                         <div class="t-body">
                             <div class="t-name">${a.label}</div>
@@ -2164,7 +2166,7 @@
         const today = new Date(
           now.getFullYear(),
           now.getMonth(),
-          now.getDate()
+          now.getDate(),
         ).getTime();
         const week = today - 7 * 86400000;
         let tN = 0,
@@ -2260,7 +2262,7 @@
 
         $$(".action").forEach((btn) => {
           btn.addEventListener("click", () =>
-            log(btn.dataset.action.toUpperCase())
+            log(btn.dataset.action.toUpperCase()),
           );
         });
 
@@ -2271,14 +2273,14 @@
           $("#statsPanel").classList.add("show");
         });
         $("#statsX").addEventListener("click", () =>
-          $("#statsPanel").classList.remove("show")
+          $("#statsPanel").classList.remove("show"),
         );
 
         $("#settingsBtn").addEventListener("click", () =>
-          $("#settingsPanel").classList.add("show")
+          $("#settingsPanel").classList.add("show"),
         );
         $("#settingsX").addEventListener("click", () =>
-          $("#settingsPanel").classList.remove("show")
+          $("#settingsPanel").classList.remove("show"),
         );
 
         $("#resetBtn").addEventListener("click", showModal);
@@ -2290,7 +2292,7 @@
 
         $("#exportBtn").addEventListener("click", exportData);
         $("#importBtn").addEventListener("click", () =>
-          $("#fileInput").click()
+          $("#fileInput").click(),
         );
         $("#showPhilosophyBtn").addEventListener("click", () => {
           $("#settingsPanel").classList.remove("show");
@@ -2386,7 +2388,8 @@
         // Show if never seen, or if remind later was clicked and 3 days have passed
         const shouldShow =
           !seen ||
-          (remindAfter && Date.now() - parseInt(remindAfter) > 3 * 24 * 60 * 60 * 1000);
+          (remindAfter &&
+            Date.now() - parseInt(remindAfter) > 3 * 24 * 60 * 60 * 1000);
 
         if (shouldShow) {
           // Show after a brief delay for smooth entrance
@@ -2405,14 +2408,20 @@
 
         // Remind later - show again in 3 days
         remindBtn.addEventListener("click", () => {
-          localStorage.setItem(PHILOSOPHY_KEY + "_remind", Date.now().toString());
+          localStorage.setItem(
+            PHILOSOPHY_KEY + "_remind",
+            Date.now().toString(),
+          );
           overlay.classList.remove("show");
         });
 
         // Close on overlay click
         overlay.addEventListener("click", (e) => {
           if (e.target === overlay) {
-            localStorage.setItem(PHILOSOPHY_KEY + "_remind", Date.now().toString());
+            localStorage.setItem(
+              PHILOSOPHY_KEY + "_remind",
+              Date.now().toString(),
+            );
             overlay.classList.remove("show");
           }
         });
