@@ -1382,6 +1382,256 @@
       .ios-step span {
         font-size: 18px;
       }
+
+      /* ==================== PHILOSOPHY MODAL ==================== */
+      .philosophy-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.92);
+        backdrop-filter: blur(40px);
+        -webkit-backdrop-filter: blur(40px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 4000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .philosophy-overlay.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .philosophy-card {
+        background: linear-gradient(
+          145deg,
+          rgba(15, 15, 15, 0.95) 0%,
+          rgba(8, 8, 8, 0.98) 100%
+        );
+        border: 1px solid rgba(0, 255, 204, 0.2);
+        border-radius: 32px;
+        padding: 48px 32px 32px;
+        max-width: 500px;
+        width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        transform: scale(0.85) translateY(40px);
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 0 80px rgba(0, 255, 204, 0.15),
+          inset 0 2px 30px rgba(255, 255, 255, 0.02);
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .philosophy-card::-webkit-scrollbar {
+        width: 4px;
+      }
+
+      .philosophy-card::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .philosophy-card::-webkit-scrollbar-thumb {
+        background: rgba(0, 255, 204, 0.2);
+        border-radius: 2px;
+      }
+
+      .philosophy-overlay.show .philosophy-card {
+        transform: scale(1) translateY(0);
+      }
+
+      .philosophy-header {
+        text-align: center;
+        margin-bottom: 32px;
+        position: relative;
+      }
+
+      .philosophy-glow {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 100px;
+        background: radial-gradient(
+          circle,
+          var(--mint-glow) 0%,
+          transparent 70%
+        );
+        animation: glowPulse 4s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .philosophy-icon {
+        font-size: 56px;
+        margin-bottom: 20px;
+        display: inline-block;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .philosophy-title {
+        font-size: 28px;
+        font-weight: 300;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+        background: linear-gradient(
+          135deg,
+          var(--white) 0%,
+          var(--mint) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .philosophy-subtitle {
+        font-size: 13px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--ash);
+      }
+
+      .philosophy-section {
+        margin-bottom: 28px;
+      }
+
+      .philosophy-lang {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--mint);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .philosophy-lang::before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          var(--mint) 100%
+        );
+      }
+
+      .philosophy-text {
+        font-size: 15px;
+        line-height: 1.8;
+        color: var(--silver);
+        font-weight: 300;
+        margin-bottom: 16px;
+      }
+
+      .philosophy-text:last-child {
+        margin-bottom: 0;
+      }
+
+      .philosophy-text strong {
+        color: var(--white);
+        font-weight: 500;
+      }
+
+      .philosophy-text em {
+        color: var(--mint);
+        font-style: italic;
+      }
+
+      .philosophy-divider {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.06) 50%,
+          transparent 100%
+        );
+        margin: 32px 0;
+      }
+
+      .philosophy-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 36px;
+      }
+
+      .philosophy-btn {
+        flex: 1;
+        padding: 16px;
+        border-radius: 16px;
+        border: none;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .philosophy-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.2) 0%,
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .philosophy-btn:active::before {
+        opacity: 1;
+      }
+
+      .philosophy-btn:active {
+        transform: scale(0.96);
+      }
+
+      .philosophy-btn.start {
+        background: linear-gradient(135deg, var(--mint) 0%, var(--cyan) 100%);
+        color: var(--black);
+        box-shadow: 0 4px 20px var(--mint-glow);
+      }
+
+      .philosophy-btn.remind {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--silver);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .philosophy-footer {
+        text-align: center;
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .philosophy-footer-text {
+        font-size: 11px;
+        color: var(--ash);
+        font-style: italic;
+      }
+
+      @media (max-width: 480px) {
+        .philosophy-card {
+          padding: 36px 24px 24px;
+        }
+
+        .philosophy-title {
+          font-size: 24px;
+        }
+
+        .philosophy-text {
+          font-size: 14px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1507,6 +1757,10 @@
         </div>
         <div class="set-group">
           <div class="set-group-title">About</div>
+          <div class="set-item" id="showPhilosophyBtn">
+            <span class="set-item-label">Our Philosophy</span>
+            <span class="set-item-icon">🌱</span>
+          </div>
           <div class="set-item">
             <span class="set-item-label">Version</span>
             <span class="set-item-icon" style="opacity: 1; font-size: 12px"
@@ -1553,8 +1807,91 @@
 
     <input type="file" id="fileInput" accept=".json" />
 
+    <!-- Philosophy Welcome Modal -->
+    <div class="philosophy-overlay" id="philosophyOverlay">
+      <div class="philosophy-card">
+        <div class="philosophy-header">
+          <div class="philosophy-glow"></div>
+          <div class="philosophy-icon">🌱</div>
+          <h2 class="philosophy-title">Welcome to Health Bank</h2>
+          <p class="philosophy-subtitle">Your Personal Wellness Journey</p>
+        </div>
+
+        <div class="philosophy-section">
+          <div class="philosophy-lang">English</div>
+          <p class="philosophy-text">
+            Every day, we make countless choices about what we consume. Some
+            choices <em>nourish</em> us, others we make <em>mindfully</em>, and
+            some we simply <em>acknowledge honestly</em>.
+          </p>
+          <p class="philosophy-text">
+            <strong>Health Bank</strong> is not about judgment or rigid rules.
+            It's a gentle companion that helps you <em>observe</em> your
+            relationship with sugar and sweet choices, building
+            <em>awareness</em> through simple, honest tracking.
+          </p>
+          <p class="philosophy-text">
+            Think of your <strong>Health Bucks</strong> as symbolic energy—each
+            mindful choice <em>deposits</em> into your wellbeing, each less
+            ideal choice is simply <em>noted</em>, and movement helps you
+            <em>repay</em> and restore balance.
+          </p>
+          <p class="philosophy-text">
+            This is your journey. No shame, no pressure—just
+            <em>peaceful awareness</em>, one choice at a time. 🌿
+          </p>
+        </div>
+
+        <div class="philosophy-divider"></div>
+
+        <div class="philosophy-section">
+          <div class="philosophy-lang">Français</div>
+          <p class="philosophy-text">
+            Chaque jour, nous faisons d'innombrables choix sur ce que nous
+            consommons. Certains choix nous <em>nourrissent</em>, d'autres nous
+            les faisons en <em>pleine conscience</em>, et certains nous les
+            <em>reconnaissons honnêtement</em>.
+          </p>
+          <p class="philosophy-text">
+            <strong>Health Bank</strong> n'est pas une question de jugement ou
+            de règles rigides. C'est un compagnon bienveillant qui vous aide à
+            <em>observer</em> votre relation avec le sucre et les choix sucrés,
+            en développant la <em>conscience</em> par un suivi simple et
+            honnête.
+          </p>
+          <p class="philosophy-text">
+            Pensez à vos <strong>Health Bucks</strong> comme à une énergie
+            symbolique—chaque choix conscient <em>dépose</em> dans votre
+            bien-être, chaque choix moins idéal est simplement <em>noté</em>,
+            et le mouvement vous aide à <em>rembourser</em> et à restaurer
+            l'équilibre.
+          </p>
+          <p class="philosophy-text">
+            C'est votre voyage. Pas de honte, pas de pression—juste une
+            <em>conscience paisible</em>, un choix à la fois. 🌿
+          </p>
+        </div>
+
+        <div class="philosophy-actions">
+          <button class="philosophy-btn remind" id="philosophyRemindLater">
+            Remind Later
+          </button>
+          <button class="philosophy-btn start" id="philosophyStart">
+            Begin Journey
+          </button>
+        </div>
+
+        <div class="philosophy-footer">
+          <p class="philosophy-footer-text">
+            ✨ You can revisit this anytime in Settings
+          </p>
+        </div>
+      </div>
+    </div>
+
     <script>
       const KEY = "hb_v2";
+      const PHILOSOPHY_KEY = "hb_philosophy_seen";
 
       const ACT = {
         PASS: {
@@ -1955,6 +2292,12 @@
         $("#importBtn").addEventListener("click", () =>
           $("#fileInput").click()
         );
+        $("#showPhilosophyBtn").addEventListener("click", () => {
+          $("#settingsPanel").classList.remove("show");
+          setTimeout(() => {
+            $("#philosophyOverlay").classList.add("show");
+          }, 400);
+        });
         $("#fileInput").addEventListener("change", (e) => {
           if (e.target.files[0]) {
             importData(e.target.files[0]);
@@ -2025,6 +2368,54 @@
 
         // PWA Install Prompt
         initInstallPrompt();
+
+        // Philosophy Welcome Modal
+        initPhilosophyModal();
+      }
+
+      // Philosophy Modal Logic
+      function initPhilosophyModal() {
+        const overlay = $("#philosophyOverlay");
+        const startBtn = $("#philosophyStart");
+        const remindBtn = $("#philosophyRemindLater");
+
+        // Check if user has seen the philosophy before
+        const seen = localStorage.getItem(PHILOSOPHY_KEY);
+        const remindAfter = localStorage.getItem(PHILOSOPHY_KEY + "_remind");
+
+        // Show if never seen, or if remind later was clicked and 3 days have passed
+        const shouldShow =
+          !seen ||
+          (remindAfter && Date.now() - parseInt(remindAfter) > 3 * 24 * 60 * 60 * 1000);
+
+        if (shouldShow) {
+          // Show after a brief delay for smooth entrance
+          setTimeout(() => {
+            overlay.classList.add("show");
+          }, 800);
+        }
+
+        // Begin journey - mark as seen permanently
+        startBtn.addEventListener("click", () => {
+          localStorage.setItem(PHILOSOPHY_KEY, "true");
+          localStorage.removeItem(PHILOSOPHY_KEY + "_remind");
+          overlay.classList.remove("show");
+          toast("Welcome to your journey 🌱", "pass");
+        });
+
+        // Remind later - show again in 3 days
+        remindBtn.addEventListener("click", () => {
+          localStorage.setItem(PHILOSOPHY_KEY + "_remind", Date.now().toString());
+          overlay.classList.remove("show");
+        });
+
+        // Close on overlay click
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) {
+            localStorage.setItem(PHILOSOPHY_KEY + "_remind", Date.now().toString());
+            overlay.classList.remove("show");
+          }
+        });
       }
 
       // PWA Install Logic
